@@ -45,10 +45,32 @@ public class enemy_tracker : MonoBehaviour
         {
             StartPatrol();
         }
-        
-        if (state == State.PATROL && nav.remainingDistance < 0.6f){
-            nav.SetDestination(locations[++currentLocation % locations.Length].transform.position);
+        if (state == State.CHASING) {
+            UpdateChasing();
+        }
+
+ 
+         if (state == State.PATROL && nav.remainingDistance < 0.6f)
+    {
+        GoToNextValidLocation();
     }
+}
+
+void GoToNextValidLocation()
+{
+    int attempts = 0;
+
+    do
+    {
+        currentLocation = (currentLocation + 1) % locations.Length;
+        attempts++;
+
+        // prevent infinite loop if all are null
+        if (attempts > locations.Length) return;
+
+    } while (locations[currentLocation] == null);
+
+    nav.SetDestination(locations[currentLocation].transform.position);
 }
 
 
@@ -68,6 +90,13 @@ void StartPatrol()
         SetState(State.PATROL);
         nav.speed = 3.5f;
         nav.SetDestination(locations[currentLocation].transform.position);
+    }
+
+    void UpdateChasing()
+    {
+        nav.isStopped = false;
+        nav.SetDestination(player.transform.position);
+        nav.speed = 7f;
     }
 
 }

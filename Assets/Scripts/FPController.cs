@@ -84,6 +84,10 @@ public class FPController : MonoBehaviour
     {
         CurrentVelocity = Vector3.MoveTowards(CurrentVelocity, Vector3.zero, Acceleration * Time.deltaTime); 
     }
+    if (CurrentVelocity.magnitude > MaxSpeed)
+{
+    CurrentVelocity = CurrentVelocity.normalized * MaxSpeed;
+}
 
       float verticalVelocity = Physics.gravity.y * 20f * Time.deltaTime;
 
