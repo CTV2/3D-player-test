@@ -42,11 +42,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2750985509369922586, guid: e494a38667cdace46a6f16330ebb05a2, type: 3}
       propertyPath: m_Name
-      value: Turn Variant
+      value: 2 Way
       objectReference: {fileID: 0}
     - target: {fileID: 5351218087676723731, guid: e494a38667cdace46a6f16330ebb05a2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5351218087676723731, guid: e494a38667cdace46a6f16330ebb05a2, type: 3}
       propertyPath: m_LocalPosition.y

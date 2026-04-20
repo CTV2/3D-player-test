@@ -10,19 +10,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2342781251212533176, guid: 7426743b7cc7f4c48b3a2d1a2464348f, type: 3}
       propertyPath: m_Name
-      value: TTurn Variant
+      value: 3 Way
       objectReference: {fileID: 0}
     - target: {fileID: 5543110784610458545, guid: 7426743b7cc7f4c48b3a2d1a2464348f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.1747
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5543110784610458545, guid: 7426743b7cc7f4c48b3a2d1a2464348f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.73142
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5543110784610458545, guid: 7426743b7cc7f4c48b3a2d1a2464348f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.51217
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5543110784610458545, guid: 7426743b7cc7f4c48b3a2d1a2464348f, type: 3}
       propertyPath: m_LocalRotation.w

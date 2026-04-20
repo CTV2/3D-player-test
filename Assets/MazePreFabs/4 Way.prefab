@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 518641804329250925, guid: 81964da0b1cc706479205333346a6e1d, type: 3}
       propertyPath: m_Name
-      value: T Intersection Variant
+      value: 4 Way
       objectReference: {fileID: 0}
     - target: {fileID: 7736264110636430948, guid: 81964da0b1cc706479205333346a6e1d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7736264110636430948, guid: 81964da0b1cc706479205333346a6e1d, type: 3}
       propertyPath: m_LocalPosition.y

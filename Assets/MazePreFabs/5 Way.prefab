@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2963699773222984978, guid: 42d60163ad88be34bae1321e551790b9, type: 3}
       propertyPath: m_Name
-      value: 4 Way Variant
+      value: 5 Way
       objectReference: {fileID: 0}
     - target: {fileID: 4994214895604767515, guid: 42d60163ad88be34bae1321e551790b9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 40
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4994214895604767515, guid: 42d60163ad88be34bae1321e551790b9, type: 3}
       propertyPath: m_LocalPosition.y
