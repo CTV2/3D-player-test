@@ -80,9 +80,10 @@ public class FPController : MonoBehaviour
         if (gravityDir != lastGravityDir)
         {
             ApplyGravityDirection();
+            RotateToGravity();
             lastGravityDir = gravityDir;
         }            
-        RotateToGravity();
+        
         MoveUpdate();
         LookUpdate();
     }
@@ -183,6 +184,7 @@ public class FPController : MonoBehaviour
         Vector3 currentUp = transform.up;
         Vector3 targetUp = -Physics.gravity.normalized;
 
+
         Quaternion alignRotation = Quaternion.FromToRotation(currentUp, targetUp);
 
         return alignRotation * transform.rotation;
@@ -190,7 +192,7 @@ public class FPController : MonoBehaviour
     void RotateToGravity()
     {
         Quaternion targetRotation = GetGravityAlignedRotation();
-
+        print(targetRotation);
         transform.rotation = Quaternion.Slerp(
             transform.rotation,
             targetRotation,
