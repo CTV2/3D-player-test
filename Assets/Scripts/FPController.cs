@@ -3,6 +3,18 @@ using UnityEngine;
 using Unity.Cinemachine;
 using System;
 
+
+
+public enum GravityDirection
+{
+    Down,
+    Up,
+    Left,
+    Right,
+    Forward,
+    Backward
+}
+
 [RequireComponent(typeof(CharacterController))]
 public class FPController : MonoBehaviour
 {
@@ -41,6 +53,8 @@ public class FPController : MonoBehaviour
 
     public bool SprintInput;
     [Header("Components")]
+
+    public GravityDirection gravityDir;
     [SerializeField] CinemachineCamera fpCamera;
 
     [SerializeField] CharacterController characterController;
@@ -58,9 +72,17 @@ public class FPController : MonoBehaviour
         
     }
 
+    private GravityDirection lastGravityDir;
+    public float rotationSpeed = 5f;
     // Update is called once per frame
     void Update()
     {
+        if (gravityDir != lastGravityDir)
+        {
+            ApplyGravityDirection();
+            lastGravityDir = gravityDir;
+        }            
+        RotateToGravity();
         MoveUpdate();
         LookUpdate();
     }
@@ -68,35 +90,46 @@ public class FPController : MonoBehaviour
 
     #region Controller Methods
 
+    private Vector3 gravityVelocity;
     void MoveUpdate()
     {
-      Vector3 motion = transform.forward * MoveInput.y + transform.right * MoveInput.x;  
-      motion.y = 0f;
-      motion.Normalize();
+        Vector3 gravityDir = Physics.gravity.normalized;
+        Vector3 up = -gravityDir;
 
-      // Inside FPController.cs -> MoveUpdate()
-    if(motion.sqrMagnitude >= 0.01f)
-    {
-        // Multiply motion by MaxSpeed here!
-        CurrentVelocity = Vector3.MoveTowards(CurrentVelocity, motion * MaxSpeed, Acceleration * Time.deltaTime); 
-    }
-    else
-    {
-        CurrentVelocity = Vector3.MoveTowards(CurrentVelocity, Vector3.zero, Acceleration * Time.deltaTime); 
-    }
-    if (CurrentVelocity.magnitude > MaxSpeed)
-{
-    CurrentVelocity = CurrentVelocity.normalized * MaxSpeed;
-}
+        Vector3 forward = Vector3.ProjectOnPlane(transform.forward, gravityDir).normalized;
+        Vector3 right = Vector3.ProjectOnPlane(transform.right, gravityDir).normalized;
 
-      float verticalVelocity = Physics.gravity.y * 20f * Time.deltaTime;
+        Vector3 motion = forward * MoveInput.y + right * MoveInput.x;
 
-      Vector3 fullVelocity = new Vector3(CurrentVelocity.x,verticalVelocity,CurrentVelocity.z);
+        if (motion.sqrMagnitude >= 0.01f)
+        {
+            CurrentVelocity = Vector3.MoveTowards(CurrentVelocity, motion * MaxSpeed, Acceleration * Time.deltaTime);
+        }
+        else
+        {
+            CurrentVelocity = Vector3.MoveTowards(CurrentVelocity, Vector3.zero, Acceleration * Time.deltaTime);
+        }
 
-      characterController.Move(fullVelocity * Time.deltaTime);
+        if (CurrentVelocity.magnitude > MaxSpeed)
+        {
+            CurrentVelocity = CurrentVelocity.normalized * MaxSpeed;
+        }
 
-      // updating speed
-      CurrentSpeed = CurrentVelocity.magnitude;
+        // Apply gravity
+        gravityVelocity += Physics.gravity * Time.deltaTime;
+
+        // Combine velocities
+        Vector3 fullVelocity = CurrentVelocity + gravityVelocity;
+
+        characterController.Move(fullVelocity * Time.deltaTime);
+
+        // Ground handling
+        if (characterController.isGrounded)
+        {
+            gravityVelocity = Vector3.ProjectOnPlane(gravityVelocity, up);
+        }
+
+        CurrentSpeed = CurrentVelocity.magnitude;
     }
     
     void LookUpdate()
@@ -109,7 +142,67 @@ public class FPController : MonoBehaviour
        fpCamera.transform.localRotation = Quaternion.Euler(CurrentPitch,0f,0f);
 
        //looking right and left 
-       transform.Rotate(Vector3.up * input.x);
+        Vector3 gravityUp = -Physics.gravity.normalized;
+        transform.Rotate(gravityUp, input.x, Space.World);
     }
+
+    void ApplyGravityDirection()
+    {
+    switch (gravityDir)
+    {
+        case GravityDirection.Down:
+            Physics.gravity = Vector3.down * 9.81f;
+            break;
+
+        case GravityDirection.Up:
+            Physics.gravity = Vector3.up * 9.81f;
+            break;
+
+        case GravityDirection.Left:
+            Physics.gravity = Vector3.left * 9.81f;
+            break;
+
+        case GravityDirection.Right:
+            Physics.gravity = Vector3.right * 9.81f;
+            break;
+
+        case GravityDirection.Forward:
+            Physics.gravity = Vector3.forward * 9.81f;
+            break;
+
+        case GravityDirection.Backward:
+            Physics.gravity = Vector3.back * 9.81f;
+            break;
+    }
+
+    gravityVelocity = Vector3.zero;
+    }
+
+    Quaternion GetGravityAlignedRotation()
+    {
+        Vector3 currentUp = transform.up;
+        Vector3 targetUp = -Physics.gravity.normalized;
+
+        Quaternion alignRotation = Quaternion.FromToRotation(currentUp, targetUp);
+
+        return alignRotation * transform.rotation;
+    }
+    void RotateToGravity()
+    {
+        Quaternion targetRotation = GetGravityAlignedRotation();
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            Time.deltaTime * rotationSpeed
+        );
+    }
+
+
+
     #endregion
+
+
+
+
 }

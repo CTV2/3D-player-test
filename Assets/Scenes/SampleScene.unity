@@ -1557,8 +1557,10 @@ MonoBehaviour:
   MoveInput: {x: 0, y: 0}
   LookInput: {x: 0, y: 0}
   SprintInput: 0
+  gravityDir: 0
   fpCamera: {fileID: 447275803}
   characterController: {fileID: 401073912}
+  rotationSpeed: 2
 --- !u!114 &401073911
 MonoBehaviour:
   m_ObjectHideFlags: 0
