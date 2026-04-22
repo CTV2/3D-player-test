@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using Unity.Cinemachine;
 using System;
+using TMPro;
 
 
 
@@ -18,6 +19,9 @@ public enum GravityDirection
 [RequireComponent(typeof(CharacterController))]
 public class FPController : MonoBehaviour
 {
+    public int score = 0;
+    public TextMeshProUGUI scoreText;
+
     [Header("Looking Parameters")]
     public Vector2 LookSensitivity = new Vector2(0.1f,0.1f);
 
@@ -202,9 +206,28 @@ public class FPController : MonoBehaviour
 
 
 
+
     #endregion
 
+    #region Score Logic
+    private void OnTriggerEnter(Collider other)
+    {
+        // Check if the object we hit has the "ChessPiece" tag
+        if (other.gameObject.CompareTag("ChessPiece"))
+        {
+            // Increase score
+            score++;
+            
+            // Update the UI text
+            scoreText.text = "Pieces Collected: " + score + "/3";
 
+            // Delete the piece from the scene
+            Destroy(other.gameObject);
+            
+            Debug.Log("Piece collected! Current score: " + score);
+        }
+    }
 
+    #endregion
 
 }
