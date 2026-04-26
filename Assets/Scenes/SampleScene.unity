@@ -3009,6 +3009,7 @@ MonoBehaviour:
   MaxHealth: 3
   score: 0
   scoreText: {fileID: 68289968}
+  victorySceneName: VictoryMenu
   LookSensitivity: {x: 0.3, y: 0.3}
   PitchLimit: 85
   currentPitch: 0

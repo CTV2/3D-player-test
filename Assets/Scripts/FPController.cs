@@ -3,6 +3,7 @@ using UnityEngine;
 using Unity.Cinemachine;
 using System;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 
 
@@ -23,7 +24,7 @@ public class FPController : MonoBehaviour
 
     public int score = 0;
     public TextMeshProUGUI scoreText;
-
+    [SerializeField] private string victorySceneName;
     [Header("Looking Parameters")]
     public Vector2 LookSensitivity = new Vector2(0.1f,0.1f);
 
@@ -65,6 +66,7 @@ public class FPController : MonoBehaviour
     [SerializeField] CinemachineCamera fpCamera;
 
     [SerializeField] CharacterController characterController;
+    
     #region Unity Methods
     void OnValidate()
     {
@@ -241,6 +243,10 @@ public class FPController : MonoBehaviour
             Destroy(other.gameObject);
             
             Debug.Log("Piece collected! Current score: " + score);
+            if (score == 3)
+            {
+                SceneManager.LoadScene(victorySceneName);
+            }
         }
     }
 

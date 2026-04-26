@@ -3,7 +3,11 @@ using UnityEngine.SceneManagement;
 public class GameMenu : MonoBehaviour
 {
   [SerializeField] private string gameSceneName;
-  public void Play()
+    public void Start() {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+    public void Play()
     {
         SceneManager.LoadScene(gameSceneName);
     }
