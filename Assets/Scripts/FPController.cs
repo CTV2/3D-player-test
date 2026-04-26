@@ -82,6 +82,7 @@ public class FPController : MonoBehaviour
 
     private GravityDirection lastGravityDir;
     public float rotationSpeed = 5f;
+    private int lastHealth;
     // Update is called once per frame
     void Update()
     {
@@ -90,8 +91,8 @@ public class FPController : MonoBehaviour
             ApplyGravityDirection();
             RotateToGravity();
             lastGravityDir = gravityDir;
-        }            
-        
+        }           
+
         MoveUpdate();
         LookUpdate();
     }
@@ -208,8 +209,20 @@ public class FPController : MonoBehaviour
         );
     }
 
+    public GameObject hud;
+    public void TakeDamage(int damage)
+    {
 
+        CurrentHealth -= damage;
+        if (CurrentHealth <= 0)
+        {
+            // Handle player death (e.g., reload scene, show game over screen, etc.)
+            Debug.Log("Player has died!");
+        }
 
+        hud.GetComponent<GameUIHandler>().HealthChanged();
+
+    }
 
     #endregion
 

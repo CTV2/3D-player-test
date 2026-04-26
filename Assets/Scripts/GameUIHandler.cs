@@ -19,7 +19,7 @@ public class GameUIHandler : MonoBehaviour
     }
 
 
-    void HealthChanged()
+    public void HealthChanged()
     {
         float healthRatio = (float)Player.GetComponent<FPController>().CurrentHealth / Player.GetComponent<FPController>().MaxHealth;
         
