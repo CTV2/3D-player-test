@@ -107,25 +107,21 @@ public class FPController : MonoBehaviour
         Vector3 gravityDir = Physics.gravity.normalized;
         Vector3 up = -gravityDir;
 
+        // Build movement relative to gravity
         Vector3 forward = Vector3.ProjectOnPlane(transform.forward, gravityDir).normalized;
         Vector3 right = Vector3.ProjectOnPlane(transform.right, gravityDir).normalized;
 
         Vector3 motion = forward * MoveInput.y + right * MoveInput.x;
 
-        if (motion.sqrMagnitude >= 0.01f)
-        {
-            CurrentVelocity = Vector3.MoveTowards(CurrentVelocity, motion * MaxSpeed, Acceleration * Time.deltaTime);
-        }
-        else
-        {
-            CurrentVelocity = Vector3.MoveTowards(CurrentVelocity, Vector3.zero, Acceleration * Time.deltaTime);
-        }
+        if (motion.sqrMagnitude > 1f)
+            motion.Normalize();
 
-        if (CurrentVelocity.magnitude > MaxSpeed)
-        {
-            CurrentVelocity = CurrentVelocity.normalized * MaxSpeed;
-        }
+        Vector3 move = motion * MaxSpeed;
 
+        // apply gravity separately if needed
+        move += Physics.gravity * Time.deltaTime;
+
+        characterController.Move(move * Time.deltaTime);
         // Apply gravity
         gravityVelocity += Physics.gravity * Time.deltaTime;
 
