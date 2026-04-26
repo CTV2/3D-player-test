@@ -19,6 +19,8 @@ public enum GravityDirection
 [RequireComponent(typeof(CharacterController))]
 public class FPController : MonoBehaviour
 {
+    public int MaxHealth = 3;
+    public int CurrentHealth = 3;
     public int score = 0;
     public TextMeshProUGUI scoreText;
 
