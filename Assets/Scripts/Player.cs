@@ -46,12 +46,5 @@ public class Player : MonoBehaviour
         
     }
 
-    //Reset level if player is caught
-    private void OnControllerColliderHit(ControllerColliderHit hit)
-    {
-        if (hit.gameObject.CompareTag("Enemy"))
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
-    }
+
 }

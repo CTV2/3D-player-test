@@ -20,7 +20,7 @@ public enum GravityDirection
 public class FPController : MonoBehaviour
 {
     public int MaxHealth = 3;
-    public int CurrentHealth = 3;
+
     public int score = 0;
     public TextMeshProUGUI scoreText;
 
@@ -31,6 +31,7 @@ public class FPController : MonoBehaviour
 
     [SerializeField] 
     float currentPitch = 0f;
+    public int CurrentHealth = 3;
 
     public float CurrentPitch
     {
