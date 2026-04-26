@@ -100,7 +100,7 @@ public class FPController : MonoBehaviour
     #endregion
 
     #region Controller Methods
-
+    private float Speed;
     private Vector3 gravityVelocity;
     void MoveUpdate()
     {
@@ -116,7 +116,17 @@ public class FPController : MonoBehaviour
         if (motion.sqrMagnitude > 1f)
             motion.Normalize();
 
-        Vector3 move = motion * MaxSpeed;
+
+        if (SprintInput) 
+        {
+            Speed = SprintSpeed;
+        }
+        else
+        {
+            Speed = WalkSpeed;
+        }
+       
+        Vector3 move = motion * Speed;
 
         // apply gravity separately if needed
         move += Physics.gravity * Time.deltaTime;
