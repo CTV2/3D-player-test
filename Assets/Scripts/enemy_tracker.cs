@@ -118,7 +118,8 @@ private void OnTriggerEnter(Collider other)
             // If health is 1 or less, they will die on this hit
             if (playerHealth.CurrentHealth <= 1)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene());
+                SceneManager.LoadScene("MainMenu");
             }
             else 
             {
