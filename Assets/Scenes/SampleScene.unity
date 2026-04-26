@@ -1759,7 +1759,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemy_tracker
   locations: []
-  Enemy: {fileID: 0}
+  Enemy: {fileID: 235041568}
+  explosionPrefab: {fileID: 394231433329661592, guid: 618a3729a70a94fbb891c73f092a9040, type: 3}
 --- !u!195 &235041570
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3590,7 +3591,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemy_tracker
   locations: []
-  Enemy: {fileID: 0}
+  Enemy: {fileID: 482583756}
+  explosionPrefab: {fileID: 394231433329661592, guid: 618a3729a70a94fbb891c73f092a9040, type: 3}
 --- !u!195 &482583759
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -4575,7 +4577,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemy_tracker
   locations: []
-  Enemy: {fileID: 0}
+  Enemy: {fileID: 630382448}
+  explosionPrefab: {fileID: 394231433329661592, guid: 618a3729a70a94fbb891c73f092a9040, type: 3}
 --- !u!195 &630382451
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -11105,7 +11108,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemy_tracker
   locations: []
-  Enemy: {fileID: 0}
+  Enemy: {fileID: 1963492406}
+  explosionPrefab: {fileID: 394231433329661592, guid: 618a3729a70a94fbb891c73f092a9040, type: 3}
 --- !u!195 &1963492409
 NavMeshAgent:
   m_ObjectHideFlags: 0

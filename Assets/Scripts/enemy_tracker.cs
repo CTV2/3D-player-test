@@ -103,19 +103,20 @@ void StartPatrol()
 
      //Reset level if player is caught
  // Change the method name and the parameter type
+ [SerializeField] private GameObject explosionPrefab;
 private void OnTriggerEnter(Collider other)
 {
-    // 1. Check if the object entering the bubble is the Player
+
     if (other.CompareTag("Player"))
     {   
         Debug.Log("Player touched the Enemy trigger bubble!");
         
-        // 2. Get the script from the player
+    
         FPController playerHealth = other.GetComponent<FPController>();
 
         if (playerHealth != null)
         {
-            // If health is 1 or less, they will die on this hit
+        
             if (playerHealth.CurrentHealth <= 1)
             {
                 SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene());
@@ -123,6 +124,11 @@ private void OnTriggerEnter(Collider other)
             }
             else 
             {
+                if (explosionPrefab != null)
+                {
+                
+                    Instantiate(explosionPrefab, transform.position, transform.rotation);
+                }
                 playerHealth.TakeDamage(1);
                 Debug.Log("Player took damage! Current Health: " + playerHealth.CurrentHealth);
                 Destroy(gameObject); // Remove the enemy
