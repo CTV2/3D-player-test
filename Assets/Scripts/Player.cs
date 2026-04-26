@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,9 +16,15 @@ public class Player : MonoBehaviour
     {
         FPController.MoveInput = value.Get<Vector2>();
     }
-     void OnSprint(InputValue value)
+    void OnSprint(InputValue value)
     {
-        FPController.SprintInput = value.isPressed;
+        FPController.SprintInput = true;
+        
+    }
+
+    void OnSprintRelease(InputValue value)
+    {
+        FPController.SprintInput = false;
     }
     void OnLook(InputValue value)
     {
