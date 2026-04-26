@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - ChessPiece
+  - Enemy
   layers:
   - Default
   - TransparentFX

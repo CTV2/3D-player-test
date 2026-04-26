@@ -1740,7 +1740,7 @@ GameObject:
   - component: {fileID: 235041569}
   m_Layer: 0
   m_Name: RobotAi
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3523,7 +3523,7 @@ GameObject:
   - component: {fileID: 482583758}
   m_Layer: 0
   m_Name: RobotAi (2)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4480,7 +4480,7 @@ GameObject:
   - component: {fileID: 630382450}
   m_Layer: 0
   m_Name: RobotAi (1)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10888,7 +10888,7 @@ GameObject:
   - component: {fileID: 1963492408}
   m_Layer: 0
   m_Name: RobotAi (3)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
