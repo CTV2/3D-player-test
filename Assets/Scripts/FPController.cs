@@ -1,7 +1,9 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 using Unity.Cinemachine;
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine.SceneManagement;
 
@@ -78,7 +80,7 @@ public class FPController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        hud.SetActive(true);
     }
 
     private GravityDirection lastGravityDir;
@@ -251,9 +253,31 @@ public class FPController : MonoBehaviour
             Debug.Log("Piece collected! Current score: " + score);
             if (score == 3)
             {
-                SceneManager.LoadScene(victorySceneName);
+                hud.SetActive(false);
+                FadeAndLoad(victorySceneName, 3f);
             }
         }
+    }
+
+    [SerializeField] Image image;
+
+    public void FadeAndLoad(string sceneName, float duration)
+    {
+        StartCoroutine(Fader(sceneName, duration));
+    }
+
+    IEnumerator Fader(string sceneName, float duration)
+    {
+        float t = 0;
+        Color c = image.color;
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            c.a = t / duration;
+            image.color = c;
+            yield return null;
+        }
+        SceneManager.LoadScene(sceneName);
     }
 
     #endregion
